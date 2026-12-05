@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mohitdev-ten.vercel.app/sitemap.xml
+Sitemap: https://mohitbhargav.runs-on.dev/sitemap.xml
