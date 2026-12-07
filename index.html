@@ -27,6 +27,14 @@
 
   <!-- JavaScript -->
   <script src="script.js" defer></script>
+  <script>
+  if (window.location.hostname === "mohitdev-ten.vercel.app") {
+    const robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex";
+    document.head.appendChild(robots);
+  }
+</script>
 
   <!-- SEO Structured Data -->
   <script type="application/ld+json">
