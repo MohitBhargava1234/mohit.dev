@@ -1,39 +1,48 @@
-
 document.addEventListener("DOMContentLoaded", () => {
+// =================================
+// 1. DARK / LIGHT THEME
+// =================================
 
-  // =================================
-  // 1. DARK / LIGHT THEME
-  // =================================
 const themeToggle = document.getElementById("theme-toggle");
-const themeIcon = themeToggle.querySelector("i");
 
-function updateThemeIcon() {
-    const isLight = document.body.classList.contains("light-theme");
+if (themeToggle) {
 
-    themeIcon.className = isLight
-        ? "fa-regular fa-sun"
-        : "fa-regular fa-moon";
+    const themeIcon = themeToggle.querySelector("i");
 
-    themeToggle.setAttribute(
-        "aria-label",
-        isLight ? "Switch to dark mode" : "Switch to light mode"
-    );
-}
+    // Restore saved theme
+    const savedTheme = localStorage.getItem("theme");
 
-updateThemeIcon();
+    if (savedTheme === "light") {
+        document.body.classList.add("light-theme");
+    }
 
-themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("light-theme");
+    function updateThemeIcon() {
+        const isLight = document.body.classList.contains("light-theme");
 
-    const isLight = document.body.classList.contains("light-theme");
+        themeIcon.className = isLight
+            ? "fa-regular fa-sun"
+            : "fa-regular fa-moon";
 
-    localStorage.setItem("theme", isLight ? "light" : "dark");
+        themeToggle.setAttribute(
+            "aria-label",
+            isLight ? "Switch to dark mode" : "Switch to light mode"
+        );
+    }
 
     updateThemeIcon();
-});
 
+    themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("light-theme");
 
+        const isLight = document.body.classList.contains("light-theme");
 
+        localStorage.setItem("theme", isLight ? "light" : "dark");
+
+        updateThemeIcon();
+    });
+
+}
+  
   // =================================
   // 2. MOBILE NAVIGATION
   // =================================
@@ -68,61 +77,6 @@ themeToggle.addEventListener("click", () => {
     });
 
   }
-
-
-  // =================================
-  // 3. TYPING ANIMATION
-  // =================================
-
-  const typingText = document.getElementById("typing-text");
-
-  if (typingText) {
-
-    const roles = [
-      "Creative Developer",
-      "Python Learner",
-      "AI Explorer",
-      "Frontend Enthusiast"
-    ];
-
-    let roleIndex = 0;
-    let characterIndex = 0;
-    let deleting = false;
-
-    function typeRole() {
-
-      const currentRole = roles[roleIndex];
-
-      characterIndex += deleting ? -1 : 1;
-
-      typingText.textContent =
-        currentRole.slice(0, characterIndex);
-
-      let delay = deleting ? 45 : 85;
-
-      if (!deleting && characterIndex === currentRole.length) {
-
-        deleting = true;
-        delay = 1300;
-
-      } else if (deleting && characterIndex === 0) {
-
-        deleting = false;
-
-        roleIndex = (roleIndex + 1) % roles.length;
-
-        delay = 350;
-
-      }
-
-      setTimeout(typeRole, delay);
-
-    }
-
-    typeRole();
-
-  }
-
 
   // =================================
   // 4. SCROLL REVEAL
